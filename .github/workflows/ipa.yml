@@ -22,6 +22,7 @@ jobs:
       - name: Build unsigned iPhone IPA
         run: |
           unzip -q BruceConnect-iOS-Quellcode.zip -d "$RUNNER_TEMP/bruce-connect"
+          sed -i '' 's|^lipo .*|lipo "$app/BruceConnect" -verify_arch arm64|' "$RUNNER_TEMP/bruce-connect/build-ipa.sh"
           bash "$RUNNER_TEMP/bruce-connect/build-ipa.sh" "$GITHUB_WORKSPACE"
 
       - uses: actions/upload-artifact@v4
